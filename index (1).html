@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISU Hub | Market Intelligence</title>
+<style>
+:root{--navy:#072146;--blue:#1464a5;--aqua:#2dcccd;--bg:#f4f7fa;--line:#dce4ed;--text:#172e49}*{box-sizing:border-box}body{margin:0;font:15px/1.5 Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg)}button,a{font:inherit}button{cursor:pointer}a{color:var(--blue)}button:focus-visible,a:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}header{height:72px;background:var(--navy);color:white;display:flex;align-items:center;gap:20px;padding:0 24px}.brand{font-size:29px;font-weight:800;letter-spacing:-1px}.identity{border-left:1px solid #55708e;padding-left:20px}.identity strong{font-size:19px}.identity small{display:block;color:#b9cde0}.header-end{margin-left:auto;color:#b9cde0;font-size:12px;letter-spacing:1px}.layout{display:flex;height:calc(100dvh - 72px)}aside{width:260px;flex-shrink:0;background:white;border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:5px;overflow:auto}aside[hidden]{display:none}.section{font-size:11px;font-weight:bold;letter-spacing:1.5px;color:#62768c;margin:20px 12px 8px}nav{display:grid;gap:5px}nav a{display:flex;gap:12px;align-items:center;padding:13px 12px;text-decoration:none;color:var(--text);border-radius:6px}nav a:hover,nav a.active{background:#e8f2fc;color:var(--blue)}nav a.active{box-shadow:inset 3px 0 var(--blue);font-weight:bold}.sidefoot{margin-top:auto;padding:16px 12px;color:#62768c;font-size:12px;border-top:1px solid var(--line)}main{min-width:0;flex:1;display:flex;flex-direction:column;overflow:hidden}.toolbar{display:flex;align-items:center;gap:10px;background:white;border-bottom:1px solid var(--line);padding:10px 16px;flex-wrap:wrap}.tool{border:1px solid var(--line);background:white;color:var(--navy);border-radius:6px;padding:8px 12px;text-decoration:none}.tool:hover{background:#e8f2fc}.crumb{flex:1;min-width:120px;font-weight:bold}.overview{padding:clamp(20px,4vw,60px);overflow:auto;flex:1}.eyebrow{color:var(--blue);font-size:12px;letter-spacing:2px;font-weight:bold}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:12px 0}p{color:#526981}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:32px}.card{display:flex;flex-direction:column;min-height:235px;background:white;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:9px;padding:24px;text-decoration:none;color:var(--text);transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px #07214612}.card h2{font-size:21px;margin:14px 0 0}.card p{flex:1}.card b{color:var(--blue)}.symbol{font-size:25px;color:var(--blue)}.viewer{flex:1;min-height:0;background:white;position:relative}.viewer iframe{width:100%;height:100%;border:0;display:block}.viewer:fullscreen{background:white}.viewer[hidden],.overview[hidden],.tool[hidden]{display:none}.note{margin-top:32px;font-size:12px;color:#62768c}@media(max-width:700px){header{padding:0 14px;gap:12px}.identity{padding-left:12px}.identity small,.header-end{display:none}aside{position:absolute;top:72px;bottom:0;left:0;z-index:5;box-shadow:8px 0 25px #07214622;width:min(280px,85vw)}.toolbar{padding:8px}.tool{font-size:12px}.crumb{font-size:13px}.overview{padding:22px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><span class="brand">BBVA</span><div class="identity"><strong>MISU Hub</strong><small>Market Intelligence &amp; Strategy Unit</small></div><span class="header-end">MEXICO · FIXED INCOME</span></header>
+<div class="layout">
+<aside id="sidebar"><div class="section">WORKSPACE</div><nav aria-label="Workspace"><a href="#overview" data-page="overview">&#9638; &nbsp; Overview</a></nav><div class="section">MARKET ANALYTICS</div><nav id="report-nav" aria-label="Reports"></nav><div class="sidefoot">MISU Hub<br>Mexico Market Analytics</div></aside>
+<main><div class="toolbar"><button class="tool" id="toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Toggle navigation">&#9776; Menu</button><span class="crumb" id="crumb">Overview</span><a class="tool" id="original" target="_blank" rel="noopener noreferrer" hidden>Open original &#8599;</a><button class="tool" id="reload" hidden>Refresh</button><button class="tool" id="full" hidden>Full screen</button></div>
+<section class="overview" id="overview"><div class="eyebrow">MARKET INTELLIGENCE / MEXICO</div><h1>Market Analytics</h1><p>Explore Mexico fixed income research and interactive market reports in one workspace.</p><div class="cards" id="cards"></div><div class="note">Select a report to explore its original interactive visualizations.</div></section>
+<section class="viewer" id="viewer" hidden><iframe id="frame" title="Market report" allowfullscreen></iframe></section>
+</main></div>
+<script>
+'use strict';
+const reports=[
+ {id:'mx-rates',title:'MX Rates Hub',file:'mx_rates_weekly.html',desc:'Mexico rates and fixed income analytics.',icon:'↗'},
+ {id:'holdings-flows',title:'Holdings & Flows',file:'misu_holdings_flows.html',desc:'Government securities holdings and investor flows.',icon:'▥'},
+ {id:'liquidity',title:'Liquidity & Net Purchases',file:'misu_liquidity_net_purchases.html',desc:'Liquidity and net purchases monitoring.',icon:'⇄'}
+];
+const $=id=>document.getElementById(id);
+const mobile=matchMedia('(max-width:700px)');
+function sidebar(open){$('sidebar').hidden=!open;$('toggle').setAttribute('aria-expanded',String(open));}
+sidebar(!mobile.matches);mobile.addEventListener('change',e=>sidebar(!e.matches));
+$('toggle').onclick=()=>sidebar($('sidebar').hidden);
+for(const r of reports){const link=document.createElement('a');link.href='#'+r.id;link.dataset.page=r.id;link.textContent=r.icon+'   '+r.title;$('report-nav').append(link);const card=document.createElement('a');card.className='card';card.href='#'+r.id;for(const [tag,cls,value] of [['span','symbol',r.icon],['h2','',r.title],['p','',r.desc],['b','','Explore report →']]){const el=document.createElement(tag);el.className=cls;el.textContent=value;card.append(el);}$('cards').append(card);}
+let current=null;
+function render(){const id=location.hash.slice(1);const r=reports.find(x=>x.id===id);current=r||null;$('overview').hidden=!!r;$('viewer').hidden=!r;for(const id of ['original','reload','full'])$(id).hidden=!r;$('crumb').textContent=r?r.title:'Overview';document.title=(r?r.title:'Overview')+' | MISU Hub';for(const a of document.querySelectorAll('nav a')){const active=a.dataset.page===(r?r.id:'overview');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}if(r){$('original').href=r.file;$('frame').title=r.title;if($('frame').getAttribute('src')!==r.file)$('frame').src=r.file;}else{$('frame').removeAttribute('src');}if(mobile.matches)sidebar(false);}
+window.addEventListener('hashchange',render);render();
+$('reload').onclick=()=>{if(current)$('frame').src=current.file;};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('viewer').requestFullscreen)await $('viewer').requestFullscreen();else if(current)window.open(current.file,'_blank','noopener,noreferrer');}catch(e){if(current)window.open(current.file,'_blank','noopener,noreferrer');}};
+</script>
+</body>
+</html>
